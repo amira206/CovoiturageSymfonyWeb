@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <style>
+        table { width: 100%; border-collapse: collapse; font-size: 12px; }
+        th, td { border: 1px solid #ddd; padding: 8px; text-align: center; }
+        th { background-color: #f9f9f9; }
+        h2 { text-align: center; margin-bottom: 20px; }
+    </style>
+</head>
+<body>
+<h2>My Offres Report</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Parcour</th>
+        <th>Departure</th>
+        <th>Price (TND)</th>
+        <th>Seats</th>
+        <th>Reservations</th>
+        <th>Fuel</th>
+        <th>A/C</th>
+    </tr>
+    </thead>
+    <tbody>
+    {% for offre in offres %}
+        <tr>
+            <td>{{ offre.parcour.name|default(offre.parcour.pickup ~ ' to ' ~ offre.parcour.destination) }}</td>
+            <td>{{ offre.dateDepart ? offre.dateDepart|date('Y-m-d H:i') : 'N/A' }}</td>
+            <td>{{ offre.prix|number_format(2, '.', ',') }}</td>
+            <td>{{ offre.nombrePlaces }}</td>
+            <td>{{ offre.reservations.count }}</td>
+            <td>{{ offre.typeFuel|capitalize }}</td>
+            <td>{{ offre.climatisee ? 'Yes' : 'No' }}</td>
+        </tr>
+    {% else %}
+        <tr><td colspan="7">No offres found.</td></tr>
+    {% endfor %}
+    </tbody>
+</table>
+</body>
+</html>

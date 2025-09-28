@@ -1,0 +1,85 @@
+{# templates/conducteur/base.html.twig #}
+{% extends 'base.html.twig' %}
+
+{% block title %}Conducteur Area - {% block conducteur_title %}{% endblock %}{% endblock %}
+
+{% block stylesheets %}
+    {{ parent() }}
+    <style>
+        .conducteur-layout {
+            display: flex;
+            min-height: 100vh;
+            background-color: var(--bs-body-bg);
+        }
+        .conducteur-content {
+            flex: 1;
+            padding: 2rem;
+            transition: margin-left 0.3s ease;
+        }
+        .admin-controls {
+            display: flex;
+            justify-content: flex-end;
+            margin-bottom: 1rem;
+            gap: 0.5rem;
+        }
+        body.dark-mode {
+            background-color: #1f1f1f;
+            color: #f1f1f1;
+        }
+    </style>
+{% endblock %}
+
+{% block body %}
+    <div class="conducteur-layout">
+
+        {# Sidebar #}
+        {% include 'conducteur/_sidebar.html.twig' with {'current_route': app.request.attributes.get('_route')} %}
+
+        <main class="conducteur-content">
+            <div class="admin-controls">
+                <button id="sidebar-toggle" class="btn btn-outline-secondary btn-sm" title="Toggle Sidebar">
+                    <i class="fas fa-bars"></i>
+                </button>
+                <button id="dark-mode-toggle" class="btn btn-outline-secondary btn-sm" title="Toggle Dark Mode">
+                    <i class="fas fa-moon"></i>
+                </button>
+            </div>
+
+            {# Flash Messages #}
+            {% for label, messages in app.flashes %}
+                {% for message in messages %}
+                    <div class="alert alert-{{ label }} alert-dismissible fade show" role="alert">
+                        <i class="fas fa-{{ label == 'success' ? 'check-circle' : (label == 'danger' ? 'exclamation-circle' : 'info-circle') }}"></i>
+                        {{ message }}
+                        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                    </div>
+                {% endfor %}
+            {% endfor %}
+
+            {# Page Content #}
+            {% block conducteur_content %}{% endblock %}
+        </main>
+    </div>
+{% endblock %}
+
+{% block javascripts %}
+    {{ parent() }}
+    <script>
+        // Dark Mode Toggle
+        document.getElementById('dark-mode-toggle')?.addEventListener('click', function () {
+            document.body.classList.toggle('dark-mode');
+            localStorage.setItem('dark-mode', document.body.classList.contains('dark-mode'));
+        });
+
+        // Load Dark Mode from Storage
+        if (localStorage.getItem('dark-mode') === 'true') {
+            document.body.classList.add('dark-mode');
+        }
+
+        // Sidebar toggle (dummy placeholder)
+        document.getElementById('sidebar-toggle')?.addEventListener('click', function () {
+            // Implement sidebar collapsing logic if necessary
+            alert('Sidebar toggle clicked (add logic if needed)');
+        });
+    </script>
+{% endblock %}

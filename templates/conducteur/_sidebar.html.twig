@@ -1,0 +1,42 @@
+{# templates/conducteur/_sidebar.html.twig #}
+{% set current_route = current_route|default('') %}
+
+<aside class="conducteur-sidebar admin-sidebar bg-light border-end" id="sidebar" style="width: 250px; min-height: 100vh;">
+    <div class="p-3">
+        <h5 class="mb-4 text-primary">🚗 Conducteur Panel</h5>
+        <ul class="nav flex-column">
+            <li class="nav-item mb-2">
+                <a href="{{ path('app_conducteur_dashboard') }}"
+                   class="nav-link d-flex align-items-center{{ current_route == 'app_conducteur_dashboard' ? ' active text-primary fw-bold' : ' text-dark' }}">
+                    <i class="fas fa-tachometer-alt me-2"></i> Dashboard
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="{{ path('app_conducteur_offre_index') }}"
+                   class="nav-link d-flex align-items-center{{ current_route starts with 'app_conducteur_offre_' ? ' active text-primary fw-bold' : ' text-dark' }}">
+                    <i class="fas fa-car-side me-2"></i> My Offres
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="{{ path('app_conducteur_parcour_index') }}"
+                   class="nav-link d-flex align-items-center{{ current_route starts with 'app_conducteur_parcour_' ? ' active text-primary fw-bold' : ' text-dark' }}">
+                    <i class="fas fa-route me-2"></i> Manage Parcours
+                </a>
+            </li>
+            <li class="nav-item mb-2">
+                <a href="{{ path('app_home') }}"
+                   class="nav-link d-flex align-items-center text-dark">
+                    <i class="fas fa-home me-2"></i> Public Site
+                </a>
+            </li>
+        </ul>
+
+        <hr>
+        <div class="mt-auto">
+            <a href="{{ path('app_logout') }}"
+               class="nav-link d-flex align-items-center text-danger fw-semibold">
+                <i class="fas fa-sign-out-alt me-2"></i> Logout
+            </a>
+        </div>
+    </div>
+</aside>

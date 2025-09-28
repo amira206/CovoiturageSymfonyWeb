@@ -1,0 +1,101 @@
+{# templates/reclamation/_form.html.twig #}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="card border-0 shadow">
+                <div class="card-header bg-primary text-white py-3">
+                    <h4 class="mb-0">
+                        <i class="fas fa-exclamation-circle me-2"></i>
+                        {# Determine title based on whether the reclamation entity has an ID yet #}
+                        {{ form.vars.data.id ? 'Edit Reclamation' : 'New Reclamation' }}
+                    </h4>
+                </div>
+
+                <div class="card-body p-4">
+                    {{ form_start(form, {'attr': {'class': 'form-horizontal'}}) }}
+
+                    {# User Information Section - Displayed but not editable #}
+                    <div class="user-info-section mb-4 p-3 bg-light rounded">
+                        <h5 class="text-muted mb-3"><i class="fas fa-user-circle me-2"></i>Your Information</h5>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.email, 'Your Email', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                                        {# Use form_widget for consistency, readonly is handled by 'disabled' => true in form type #}
+                                        {{ form_widget(form.email, {'attr': {'class': 'form-control-plaintext px-2'}}) }} {# Use form-control-plaintext #}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="form-group">
+                                    {{ form_label(form.username, 'Your Username/Name', {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user"></i></span>
+                                        {{ form_widget(form.username, {'attr': {'class': 'form-control-plaintext px-2'}}) }} {# Use form-control-plaintext #}
+                                    </div>
+                                </div>
+                            </div>
+                            {# --- ROLE FIELD REMOVED ---
+                            <div class="col-12">
+                                <div class="form-group">
+                                    {{ form_label(form.role, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                                    <div class="input-group">
+                                        <span class="input-group-text"><i class="fas fa-user-tag"></i></span>
+                                        {{ form_widget(form.role, {'attr': {'class': 'form-control bg-white', 'readonly': 'readonly'}}) }}
+                                    </div>
+                                </div>
+                            </div>
+                            --- END ROLE FIELD REMOVAL --- #}
+                        </div>
+                    </div>
+
+                    {# Reclamation Details Section - Editable fields #}
+                    <div class="reclamation-section">
+                        <h5 class="text-muted mb-3"><i class="fas fa-edit me-2"></i>Reclamation Details</h5>
+
+                        {# Render subject row using form_row for label, widget, errors, help text #}
+                        {{ form_row(form.sujet, {
+                            'label_attr': {'class': 'fw-bold'},
+                            'attr': {'placeholder': 'Enter subject'}
+                        }) }}
+
+                        {# Render description row #}
+                        {{ form_row(form.description, {
+                            'label_attr': {'class': 'fw-bold'},
+                            'attr': {'rows': 5, 'placeholder': 'Describe your issue in detail'}
+                        }) }}
+
+                        {# --- DATE FIELD REMOVED from Form Type, so remove from template too ---
+                        <div class="form-group mb-4">
+                            {{ form_label(form.date, null, {'label_attr': {'class': 'form-label fw-bold'}}) }}
+                            <div class="input-group">
+                                <span class="input-group-text"><i class="fas fa-calendar-alt"></i></span>
+                                {{ form_widget(form.date, {'attr': {'class': 'form-control'}}) }}
+                            </div>
+                            {{ form_errors(form.date) }}
+                        </div>
+                        --- END DATE FIELD REMOVAL --- #}
+                    </div>
+
+                    {# Form actions (buttons) #}
+                    <div class="form-actions d-flex justify-content-between pt-3 mt-4 border-top"> {# Added border-top #}
+                        <a href="{{ path('app_reclamation_my') }}" class="btn btn-outline-secondary"> {# Assuming 'app_reclamation_my' is your list route #}
+                            <i class="fas fa-times me-1"></i> Cancel
+                        </a>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane me-1"></i> {{ button_label|default('Submit Reclamation') }}
+                        </button>
+                    </div>
+
+                    {# Render hidden fields (like CSRF token) and close the form tag #}
+                    {{ form_end(form) }}
+                </div> {# End card-body #}
+            </div> {# End card #}
+        </div> {# End col #}
+    </div> {# End row #}
+</div> {# End container #}
+
+{# --- Removed STYLE block - Better to keep styles in external CSS files --- #}
+{# If you need these specific styles, move them to your app.css or a dedicated admin.css #}
